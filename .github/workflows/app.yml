@@ -1,0 +1,51 @@
+name: app
+on:
+  push:
+    paths: ["app/**", ".github/workflows/app.yml"]
+  workflow_dispatch:
+defaults:
+  run:
+    working-directory: app
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with: {channel: stable}
+      - run: flutter --version
+      - run: flutter pub get
+      - run: flutter analyze --no-fatal-infos
+      - run: flutter test
+  build:
+    needs: test
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {target: apk, platform: android, os: ubuntu-latest, out: app/build/app/outputs/flutter-apk/app-release.apk}
+          - {target: windows, platform: windows, os: windows-latest, out: app/build/windows/x64/runner/Release}
+          - {target: linux, platform: linux, os: ubuntu-latest, out: app/jarvis-linux.tar.gz}
+          - {target: macos, platform: macos, os: macos-latest, out: app/jarvis-macos.zip}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        if: matrix.target == 'apk'
+        with: {distribution: temurin, java-version: "17"}
+      - uses: subosito/flutter-action@v2
+        with: {channel: stable}
+      - if: matrix.target == 'linux'
+        run: sudo apt-get update && sudo apt-get install -y ninja-build libgtk-3-dev libsecret-1-dev
+      - run: flutter create --platforms=${{ matrix.platform }} --org com.jarvisai --project-name jarvis .
+      - run: python tool/configure.py
+      - run: flutter build ${{ matrix.target }} --release
+      - if: matrix.target == 'linux'
+        run: tar -czf jarvis-linux.tar.gz -C build/linux/x64/release/bundle .
+      - if: matrix.target == 'macos'
+        run: ditto -c -k --keepParent build/macos/Build/Products/Release/jarvis.app jarvis-macos.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: jarvis-${{ matrix.platform }}
+          path: ${{ matrix.out }}
+          if-no-files-found: error

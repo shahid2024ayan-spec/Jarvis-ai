@@ -1,0 +1,23 @@
+name: jarvis
+description: JARVIS personal assistant.
+publish_to: none
+version: 0.3.0+1
+
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_secure_storage: ^9.2.2
+  flutter_tts: ^4.2.0
+  http: ^1.2.0
+  path_provider: ^2.1.4
+  speech_to_text: ^7.0.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true
