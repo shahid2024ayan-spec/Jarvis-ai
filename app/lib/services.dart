@@ -62,8 +62,7 @@ class DeviceVoice implements Voice {
         onResult: (r) {
           if (r.finalResult) onText(r.recognizedWords);
         },
-        listenOptions: SpeechListenOptions(partialResults: false),
-        localeId: locale,
+        listenOptions: SpeechListenOptions(partialResults: false, localeId: locale),
       );
       return true;
     } catch (_) {

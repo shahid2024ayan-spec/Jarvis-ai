@@ -336,8 +336,8 @@ class _SettingsPageState extends State<SettingsPage> {
           title: const Text('Listen in Urdu'),
           value: s['locale'] == 'ur_PK',
           onChanged: (v) {
-            s['locale'] = v ? 'ur_PK' : 'en_US';
-            toggle('urdu', v);
+            setState(() => s['locale'] = v ? 'ur_PK' : 'en_US');
+            widget.assistant.store.save();
           }),
       SwitchListTile(
           title: const Text('Light theme'),

@@ -88,16 +88,13 @@ void main() {
   });
 
   test('failure falls back, but never repeats an action', () async {
-    var calls = 0;
     final client = MockClient((request) async {
-      calls++;
       if (request.url.host == 'bad.example') return http.Response('', 500);
       return reply({'role': 'assistant', 'content': 'backup'});
     });
     const bad = Provider('bad', 'https://bad.example/v1', 'm', '');
     final a = Assistant(Store(null), client: client)..providers = [bad, cloud];
     expect(await a.handle('hello', yes), 'backup');
-    calls = 0;
     var step = 0;
     final failing = MockClient((_) async => step++ == 0
         ? reply(call('task_add', {'title': 'once'}))
