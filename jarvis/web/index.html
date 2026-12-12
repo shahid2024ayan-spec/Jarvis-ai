@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JARVIS</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <div id="orb" data-state="idle" aria-hidden="true"></div>
+  <div><h1>JARVIS</h1><p id="status" role="status">Ready</p></div>
+  <button id="notify">Enable notifications</button>
+  <button id="theme">Theme</button>
+</header>
+<main>
+  <nav aria-label="Conversations">
+    <button id="new">New chat</button>
+    <input id="search" placeholder="Search chats" aria-label="Search chats">
+    <ul id="convs"></ul>
+  </nav>
+  <section id="chat">
+    <div id="log" aria-live="polite"></div>
+    <div id="approvals"></div>
+    <form id="form">
+      <input id="text" autocomplete="off" placeholder="Type a message, or 'help'" aria-label="Message">
+      <button>Send</button>
+      <button type="button" id="mic">Mic</button>
+      <button type="button" id="screen">Read screen</button>
+    </form>
+    <div class="voice">
+      <label><input type="checkbox" id="speak"> Speak replies</label>
+      <label><input type="checkbox" id="wake"> Require wake word</label>
+      <input id="word" value="jarvis" aria-label="Wake word">
+      <select id="lang" aria-label="Speech language">
+        <option value="en-US">English</option><option value="ur-PK">Urdu</option>
+      </select>
+      <select id="voice" aria-label="Voice"></select>
+    </div>
+  </section>
+  <aside>
+    <details open><summary>Tasks and reminders</summary><ul id="tasks"></ul></details>
+    <details open><summary>Calendar</summary><ul id="events"></ul></details>
+    <details open><summary>Quick actions</summary><div id="quick"></div></details>
+    <details open><summary>Memory</summary>
+      <input id="msearch" placeholder="Search memory" aria-label="Search memory">
+      <ul id="memories"></ul></details>
+    <details><summary>Device</summary><pre id="device"></pre></details>
+    <details><summary>AI models</summary><ul id="providers"></ul></details>
+    <details><summary>Activity</summary><ul id="audit"></ul></details>
+    <details><summary>What works here</summary><ul id="caps"></ul></details>
+  </aside>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>
